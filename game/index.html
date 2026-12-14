@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERNFALL TACTICS — Light Is Your Weapon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>🏮 LANTERNFALL TACTICS</h1>
+      <p id="tagline">Light is your weapon. Darkness is theirs.</p>
+    </div>
+    <div id="mission-banner">
+      <div id="mission-name">Mission 1 · The Drowned Steps</div>
+      <div id="objective">Objective: rout every foe · Turn 1 · Score 0</div>
+    </div>
+    <div id="mode-buttons">
+      <button data-mode="campaign" class="mode-btn active">Campaign</button>
+      <button data-mode="skirmish" class="mode-btn">Skirmish</button>
+      <button data-mode="daily" class="mode-btn">Daily Seed</button>
+      <button data-mode="endless" class="mode-btn">Endless</button>
+    </div>
+  </header>
+
+  <div id="turn-rail" aria-label="Turn order"></div>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="816" height="612"></canvas>
+      <div id="hint-bar">Click a hero, click a <b class="blue">blue tile</b> to move, click a <b class="red">red-ringed foe</b> to attack. Lit foes are easy to hit — dark foes are not. Keys: 1–6 hero · Q/W abilities · E end turn · H help · M mute · R restart</div>
+    </section>
+
+    <aside id="side-panel">
+      <section id="unit-card" class="panel-card"></section>
+      <section id="forecast-card" class="panel-card"></section>
+      <section id="ability-card" class="panel-card">
+        <h2>Abilities</h2>
+        <div id="ability-buttons"></div>
+        <div id="turn-buttons">
+          <button id="wait-btn">Wait (Space)</button>
+          <button id="end-turn-btn">END TURN ▶ (E)</button>
+        </div>
+      </section>
+      <section id="legend-card" class="panel-card">
+        <h2>Field guide</h2>
+        <ul>
+          <li><span class="swatch lit"></span> Lantern light: +10 hit, crits possible</li>
+          <li><span class="swatch dark"></span> Darkness: −20 hit, foes hit harder</li>
+          <li>🌲 Forest cover −20 hit · ⛰ High ground +15 hit</li>
+          <li>🔥 Brazier: permanent light · 🛢 Oil burns when lit</li>
+          <li>🎯 Dashed red line = that foe's telegraphed intent</li>
+          <li>Flanking (ally opposite) +15 hit and +2 damage</li>
+        </ul>
+      </section>
+      <section id="log-card" class="panel-card">
+        <h2>Battle log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden></div>
+</div>
+<script type="module" src="js/main-game.js"></script>
+</body>
+</html>
